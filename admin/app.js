@@ -14,20 +14,16 @@
  *
  * Data comes from the plugin's own routes (`GET admin-data`, `PUT
  * admin-settings`); nothing is proxied through core. The host handshake is
- * the admin-bridge postMessage protocol (vendored below, matching
- * `@justflows/admin-bridge`): the host sends context (locale, theme, catalogs)
- * after `ready`, the frame reports its height and unsaved state.
+ * `@justflows/admin-bridge`, copied next to this file by `npm run build`.
+ * The host sends context (locale, theme, catalogs) after `ready`, and the
+ * frame reports its height and unsaved state.
  *
  * Every operator-entered value is rendered through textContent; the only
  * markup ever assigned as a string is the constant WhatsApp glyph below.
  */
-"use strict";
+import { createAdminBridge } from "./justflows-admin-bridge/index.js";
 
 (function () {
-  /** Message envelope the plugin frame and the admin host exchange. */
-  var PLUGIN_SOURCE = "justflows-admin-plugin";
-  var HOST_SOURCE = "justflows-admin-host";
-
   /** Neutral API base for this plugin's `ctx.http` routes. */
   var API_BASE = "/api/brayne-whatsapp-connect";
 
@@ -333,93 +329,6 @@
   function t(key) {
     var value = state.catalog[key];
     return typeof value === "string" && value ? value : FALLBACK[key] || key;
-  }
-
-  /* ------------------------------------------------------------ admin bridge */
-
-  /**
-   * Minimal client for the host's admin-bridge postMessage protocol (the same
-   * envelope `@justflows/admin-bridge` implements; vendored so this static
-   * app needs no bundler). Only the messages this app uses are included.
-   */
-  function createAdminBridge() {
-    var context = null;
-    var contextListeners = [];
-    var resizeObserver = null;
-    var frame = 0;
-
-    function post(message) {
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage(
-          Object.assign({ source: PLUGIN_SOURCE }, message),
-          window.location.origin,
-        );
-      }
-    }
-
-    function currentHeight() {
-      var el = document.documentElement;
-      var body = document.body;
-      return Math.max(
-        Math.ceil(el.getBoundingClientRect().height),
-        el.scrollHeight,
-        body ? body.scrollHeight : 0,
-      );
-    }
-
-    function onMessage(event) {
-      if (event.origin !== window.location.origin || event.source !== window.parent) return;
-      var data = event.data;
-      if (!data || data.source !== HOST_SOURCE) return;
-      if (data.type === "context" && data.context && typeof data.context === "object") {
-        context = data.context;
-        contextListeners.forEach(function (listener) {
-          listener(context);
-        });
-      }
-    }
-
-    window.addEventListener("message", onMessage);
-
-    return {
-      ready: function () {
-        post({ type: "ready" });
-      },
-      onContext: function (listener) {
-        contextListeners.push(listener);
-        if (context) listener(context);
-      },
-      navigate: function (path) {
-        if (typeof path === "string" && path) post({ type: "navigate", path: path });
-      },
-      reportDirty: function (dirty) {
-        post({ type: "dirty", dirty: dirty === true });
-      },
-      autoResize: function () {
-        var report = function () {
-          var ticket = ++frame;
-          if (frame) cancelAnimationFrame(0);
-          requestAnimationFrame(function () {
-            if (ticket !== frame) return;
-            post({ type: "resize", height: currentHeight() });
-          });
-        };
-        report();
-        if (typeof ResizeObserver !== "undefined") {
-          resizeObserver = new ResizeObserver(report);
-          resizeObserver.observe(document.documentElement);
-          if (document.body && document.body !== document.documentElement) {
-            resizeObserver.observe(document.body);
-          }
-        }
-        window.addEventListener("load", report);
-      },
-      destroy: function () {
-        window.removeEventListener("message", onMessage);
-        if (resizeObserver) resizeObserver.disconnect();
-        contextListeners.length = 0;
-      },
-    };
   }
 
   var bridge = createAdminBridge();

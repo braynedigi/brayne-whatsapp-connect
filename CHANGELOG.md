@@ -5,6 +5,20 @@ All notable changes to **Brayne WhatsApp Connect** are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **One manifest**: the module reads `justflows.json`. The plugin id, API namespace, settings, and registry listing are no longer copied into `src/index.ts`.
+- **SDK and admin bridge from npm**: `@justflows/sdk` and `@justflows/admin-bridge` install from the npm registry. `npm run build` copies the bridge next to the admin app. `npm run typecheck` no longer calls pnpm.
+- **Generic settings form**: Plugins → Settings no longer edits schedule, holidays, departments, or page rules. Those stay on the plugin screen. A save from the generic form runs the same value checks, and an invalid save is not stored.
+- **Registry listing**: `beta`, `category`, `tags`, and `screenshots` are set, which `justflows check` requires.
+
+### Removed
+
+- **`vendor/`**: `justflows-sdk-0.1.9.tgz` and `justflows-sdk-1.2.1.tgz`. The plugin no longer ships a copy of the SDK.
+- **`pnpm-lock.yaml`**: installs use npm and `package-lock.json`.
+
 ## [0.3.0] - 2026-12-04
 
 Publisher-namespace plugin id and SDK 1.2.1.

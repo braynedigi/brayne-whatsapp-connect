@@ -14,17 +14,19 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node scripts/copy-admin-bridge.mjs",
     "dev": "tsc -p tsconfig.json --watch",
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json --noEmit && pnpm typecheck:tests",
+    "typecheck": "tsc -p tsconfig.json --noEmit && npm run typecheck:tests",
     "typecheck:tests": "tsc -p tsconfig.tests.json --noEmit",
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
   },
-  "dependencies": {
+  "peerDependencies": {
     "@justflows/sdk": "^1.2.1"
   },
   "devDependencies": {
+    "@justflows/admin-bridge": "^0.2.1",
+    "@justflows/sdk": "^1.2.1",
     "@types/node": "^26.6.5",
     "typescript": "^7.0.2",
     "vitest": "^5.0.5"

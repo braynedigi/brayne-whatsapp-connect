@@ -126,13 +126,14 @@ workspace includes `plugins/*`, so the filters below resolve there too.
   every counter row.
 
 The plugin's admin app runs in a same-origin iframe the host mounts for
-`manifest.adminApp` routes. It reads the admin theme, locale and catalog URLs
-from the host over the admin-bridge `postMessage` protocol, reads the `jf_csrf`
+`manifest.adminApp` routes. It talks to the host through `@justflows/admin-bridge`
+from the npm registry (`npm run build` copies that package into `admin/`),
+reads the `jf_csrf`
 cookie itself, and calls only the plugin's own routes above — nothing is
-proxied through core. The host's generic plugin Settings page
-(`/admin/plugins/<id>/settings`, generated from `settingsSchema`) keeps
-working alongside it and writes the same rows, so the two surfaces can never
-disagree about what is stored.
+proxied through core. The host's generic plugin Settings page still edits the simple fields and
+runs the same value checks as the plugin screen. Schedule, holidays,
+departments, and page rules stay on the plugin screen: the generic form would
+only show them as raw JSON.
 
 The widget is enqueued on every public page from the manifest's
 `assets.scripts` / `assets.styles`, either as `<script defer>` or bundled into

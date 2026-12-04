@@ -639,6 +639,34 @@ export function validateAdminSettingsUpdate(body: unknown): AdminSettingValidati
 }
 
 /**
+ * Structured settings the plugin screen edits. The generic Plugins → Settings
+ * form has no editor for them, only a text area of JSON.
+ */
+export const CORE_SETTINGS_HIDDEN_KEYS = [
+  "schedule",
+  "holidays",
+  "departments",
+  "pageRules",
+] as const;
+
+/** A copy of the generic settings form without {@link CORE_SETTINGS_HIDDEN_KEYS}. */
+export function coreSettingsSchema<T extends Record<string, unknown>>(schema: T): T {
+  const next = { ...schema };
+  for (const key of CORE_SETTINGS_HIDDEN_KEYS) delete next[key];
+  return next;
+}
+
+/**
+ * Keys from a generic settings save that pass {@link validateAdminSettingsUpdate}.
+ * An invalid save returns an empty object so the host writes nothing.
+ */
+export function coreSettingsWrite(values: Record<string, unknown>): Record<string, unknown> {
+  const checked = validateAdminSettingsUpdate(values);
+  if (!checked.ok) return {};
+  return checked.values;
+}
+
+/**
  * Page rules are stored as a JSON string. Every entry is checked here so a
  * malformed list cannot reach the config endpoint: at most ten rules, safe
  * glob patterns, and bounded welcome/preset text.

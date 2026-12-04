@@ -4,8 +4,11 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   ADMIN_SETTING_KEYS,
+  CORE_SETTINGS_HIDDEN_KEYS,
   SETTING_DEFAULTS,
   buildAdminSettings,
+  coreSettingsSchema,
+  coreSettingsWrite,
   validateAdminSettingsUpdate,
 } from "../../src/admin-api.js";
 
@@ -24,6 +27,27 @@ function manifestSchema(): Record<string, { default?: unknown }> {
   };
   return manifest.settingsSchema;
 }
+
+describe("generic settings form", () => {
+  it("hides the structured fields the plugin screen edits", () => {
+    const schema = Object.fromEntries(ADMIN_SETTING_KEYS.map((key) => [key, { type: "text" }]));
+    const shown = coreSettingsSchema(schema);
+    for (const key of CORE_SETTINGS_HIDDEN_KEYS) {
+      expect(shown).not.toHaveProperty(key);
+      expect(schema).toHaveProperty(key);
+    }
+    expect(shown).toHaveProperty("whatsappNumber");
+    expect(shown).toHaveProperty("enabled");
+  });
+
+  it("stores a generic save only when it passes the plugin screen's rules", () => {
+    expect(coreSettingsWrite({ whatsappNumber: "not a number", enabled: true })).toEqual({});
+    expect(coreSettingsWrite({ whatsappNumber: "+233201234567", enabled: true })).toEqual({
+      whatsappNumber: "+233201234567",
+      enabled: true,
+    });
+  });
+});
 
 describe("admin settings defaults", () => {
   it("match the manifest schema defaults key for key", () => {

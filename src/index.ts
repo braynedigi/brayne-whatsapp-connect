@@ -1,4 +1,5 @@
 import type { PluginContext, PluginHttpRequest, PluginModule } from "@justflows/sdk";
+import { packageManifest } from "./package-manifest.js";
 import {
   API_NAMESPACE,
   MAX_DEPARTMENTS,
@@ -13,6 +14,8 @@ import {
 import { resolveStrings } from "./strings.js";
 import {
   buildAdminSettings,
+  coreSettingsSchema,
+  coreSettingsWrite,
   validateAdminSettingsUpdate,
   type AdminDataPayload,
 } from "./admin-api.js";
@@ -325,301 +328,8 @@ function requireAdministrator(req: PluginHttpRequest) {
 }
 
 const brayneWhatsAppConnect: PluginModule = {
-  manifest: {
-    id: PLUGIN_ID,
-    apiNamespace: API_NAMESPACE,
-    name: "Brayne WhatsApp Connect",
-    version: "0.3.5",
-    description:
-      "Adds a floating WhatsApp contact button with a welcome message, preset replies, configurable position and colours, and business-hours open/closed state.",
-    author: "Brayne Smart solutions Corp",
-    homepage: "https://braynesmartsolutions.com",
-    license: "GPL-2.0-or-later",
-    engines: { justflows: ">=1.0.0 <2.0.0" },
-    permissions: ["admin:extend"],
-    main: "index.js",
-    registry: {
-      commercialMarketplace: false,
-      listed: false,
-      free: true,
-      comingSoon: true,
-    },
-    adminSection: {
-      label: "WhatsApp Connect",
-      icon: "💬",
-    },
-    adminMenu: [
-      {
-        id: "whatsapp-connect",
-        label: "WhatsApp Connect",
-        path: "",
-        icon: "💬",
-        domain: "plugin",
-        listed: true,
-      },
-    ],
-    /**
-     * The plugin's own admin screen, mounted by the host in a same-origin
-     * iframe at `/admin/plugins/<id>`. The app renders the overview (live
-     * counters, widget status) and, in-frame, the five settings screens
-     * designed for it. The host owns the shell around it; this app talks only
-     * to its own `ctx.http` routes through `@justflows/admin-bridge`.
-     */
-    adminApp: {
-      dir: "admin",
-      routes: [{ path: "", entry: "index.html", title: "WhatsApp Connect" }],
-      locales: { en: "locales/en.json" },
-    },
-    settingsSchema: {
-      enabled: {
-        type: "boolean",
-        label: "Show the WhatsApp button",
-        description: "Turn the floating contact button off without uninstalling the plugin.",
-        default: true,
-      },
-      whatsappNumber: {
-        type: "string",
-        label: "WhatsApp number",
-        description:
-          "International format without spaces or brackets, e.g. 15551234567 or +233201234567. Leave empty to hide the button.",
-        default: "",
-      },
-      welcomeMessageOpen: {
-        type: "text",
-        label: "Welcome message while open",
-        description: "Prefills the chat when a visitor opens the button during business hours.",
-        default: "Hi! I'd like to know more about your services.",
-      },
-      welcomeMessageClosed: {
-        type: "text",
-        label: "Welcome message while closed",
-        description:
-          "Prefills the chat when the business is closed. Falls back to the open message until you set it.",
-        default: "Hi! I'd like to know more about your services.",
-      },
-      presetMessages: {
-        type: "text",
-        label: "Preset messages",
-        description: "One per line. Each becomes a tappable quick reply above the message box.",
-        default: "I'd like a quote\nAre you available this week?\nPlease send me your pricing",
-      },
-      buttonPosition: {
-        type: "select",
-        label: "Button position",
-        description:
-          "Corner the button sits in. It moves above the browser's own UI on small screens.",
-        default: "bottom-right",
-        options: [
-          { value: "bottom-right", label: "Bottom right" },
-          { value: "bottom-left", label: "Bottom left" },
-        ],
-      },
-      buttonColor: {
-        type: "string",
-        label: "Button colour",
-        description: "Any CSS colour. Leave empty for WhatsApp green (#25D366).",
-        default: "#25D366",
-      },
-      buttonSize: {
-        type: "select",
-        label: "Button size",
-        default: "medium",
-        options: [
-          { value: "small", label: "Small (48px)" },
-          { value: "medium", label: "Medium (56px)" },
-          { value: "large", label: "Large (64px)" },
-        ],
-      },
-      businessHoursEnabled: {
-        type: "boolean",
-        label: "Show business hours",
-        description:
-          "Shows an Open / Closed badge and, when closed, still lets visitors leave a message.",
-        default: false,
-      },
-      schedule: {
-        type: "text",
-        label: "Weekly schedule",
-        description:
-          "JSON list of opening windows. Shape: [{\"days\": [1,2,3,4,5], \"open\": \"09:00\", \"close\": \"17:00\"}]. Days: 0 = Sunday … 6 = Saturday. A close time at or before the open time runs past midnight.",
-        default: '[{"days":[1,2,3,4,5],"open":"09:00","close":"17:00"}]',
-      },
-      holidays: {
-        type: "text",
-        label: "Holidays and exceptions",
-        description:
-          "JSON list of closed days. Shape: [{\"date\": \"2026-12-25\", \"label\": \"Christmas Day\"}] or a range: [{\"from\": \"2026-12-20\", \"to\": \"2026-12-31\", \"label\": \"Holiday break\"}]. The label shows on the badge while closed.",
-        default: "[]",
-      },
-      businessTimezone: {
-        type: "select",
-        label: "Time zone",
-        description:
-          "Used to decide whether the business is open right now. Leave empty to use the site's time zone.",
-        default: "",
-        options: [{ value: "", label: "Site default" }],
-        optionsSource: "timezones",
-      },
-      openLabel: {
-        type: "string",
-        label: "Open badge text",
-        description: "Custom text for the open badge. Leave empty for 'Open now'.",
-        default: "",
-      },
-      closedLabel: {
-        type: "string",
-        label: "Closed badge text",
-        description:
-          "Custom text for the closed badge. Leave empty for 'Closed — opens <day time>' when the next opening is known.",
-        default: "",
-      },
-      closedExtra: {
-        type: "string",
-        label: "Extra closed line",
-        description: "Optional second line under the closed badge, e.g. 'We reply when we reopen.'",
-        default: "",
-      },
-      openColor: {
-        type: "string",
-        label: "Open badge colour",
-        description: "Hex colour for the open badge. Leave empty for green.",
-        default: "",
-      },
-      closedColor: {
-        type: "string",
-        label: "Closed badge colour",
-        description: "Hex colour for the closed badge. Leave empty for amber.",
-        default: "",
-      },
-      departments: {
-        type: "text",
-        label: "Departments",
-        description:
-          "JSON list of routing chips. Shape: [{\"name\": \"Sales\", \"number\": \"+233201234567\", \"icon\": \"💼\"}]. With two or more, visitors pick who to chat with; the icon is optional.",
-        default: "[]",
-      },
-      catalogUrl: {
-        type: "string",
-        label: "Catalog link",
-        description:
-          "Your WhatsApp Business catalog deep link (https://wa.me/c/...). Shows a 'Browse products' chip in the panel.",
-        default: "",
-      },
-      leadFormEnabled: {
-        type: "boolean",
-        label: "Show a pre-chat lead form",
-        description:
-          "Asks for a name and consent before the chat opens. The details go into the visitor's own WhatsApp message — the plugin stores nothing.",
-        default: false,
-      },
-      leadInterests: {
-        type: "text",
-        label: "Lead form interests",
-        description: "One per line. Each becomes an option in the lead form's interest selector. Leave empty for no selector.",
-        default: "",
-      },
-      leadConsentText: {
-        type: "text",
-        label: "Lead form consent line",
-        description: "The sentence the visitor agrees to before continuing. Required while the lead form is on.",
-        default: "I agree that my name and message will be sent to this business over WhatsApp.",
-      },
-      analyticsEnabled: {
-        type: "boolean",
-        label: "Count widget interactions",
-        description:
-          "Counts button opens, preset taps and sends as bare numbers. No IP address, phone number, visitor id or cookie is stored.",
-        default: true,
-      },
-      analyticsPages: {
-        type: "boolean",
-        label: "Count which pages open the widget",
-        description:
-          "Adds the page path (never the query string) to the open counter, so you can see which pages start chats. Aggregate only — still no visitor data.",
-        default: false,
-      },
-      nudgeEnabled: {
-        type: "boolean",
-        label: "Show a nudge bubble",
-        description:
-          "A small teaser appears near the button after a delay, inviting the visitor to chat. It never shows once they have opened the panel themselves.",
-        default: false,
-      },
-      nudgeDelaySeconds: {
-        type: "string",
-        label: "Nudge delay (seconds)",
-        description: "How long to wait before the teaser appears. 5 to 300 seconds.",
-        default: "15",
-      },
-      nudgeText: {
-        type: "text",
-        label: "Nudge text",
-        description: "The teaser line. Keep it short.",
-        default: "👋 Need help? We're here to chat.",
-      },
-      nudgeMode: {
-        type: "select",
-        label: "Show the nudge",
-        description:
-          "Once per page load, or once per day — the day mode remembers the dismissal in the visitor's browser only (a single date flag, nothing else).",
-        default: "once-per-load",
-        options: [
-          { value: "once-per-load", label: "Once per page load" },
-          { value: "once-per-day", label: "Once per day" },
-        ],
-      },
-      widgetLanguage: {
-        type: "select",
-        label: "Widget language",
-        description:
-          "Language of the widget's own text. 'Visitor's browser' uses each visitor's browser language when a translation exists.",
-        default: "",
-        options: [
-          { value: "", label: "Site language" },
-          { value: "auto", label: "Visitor's browser language" },
-          { value: "en", label: "English" },
-        ],
-      },
-      pageRules: {
-        type: "text",
-        label: "Page rules",
-        description:
-          "Optional JSON list. Each rule changes the welcome message and quick replies on matching pages. Shape: [{\"pattern\": \"/pricing\", \"welcome\": \"Want a quote?\", \"presets\": [\"Send pricing\"]}]. Patterns are anchored path globs matched in order: /pricing matches that page exactly, /pricing/* matches every page below it, and ? stands for one character.",
-        default: "",
-      },
-      agentName: {
-        type: "string",
-        label: "Agent name",
-        description: "Name shown in the chat header. Leave empty for the generic 'Chat with us'.",
-        default: "",
-      },
-      agentRole: {
-        type: "string",
-        label: "Agent role",
-        description: "Optional line under the agent name, e.g. 'Sales at Brayne'.",
-        default: "",
-      },
-      agentPhoto: {
-        type: "string",
-        label: "Agent photo URL",
-        description:
-          "A same-site media path (/media/...) or https image URL for the chat header. Leave empty for the emoji avatar.",
-        default: "",
-      },
-      utmPropagation: {
-        type: "boolean",
-        label: "Append UTM tags to messages",
-        description:
-          "Adds the page's utm_source, utm_medium and utm_campaign to the visitor's prefilled message, so you can see where a lead came from. Nothing is stored by the plugin.",
-        default: false,
-      },
-    },
-    assets: {
-      dir: "public",
-      scripts: ["widget.js"],
-      styles: ["widget.css"],
-    },
-  },
+  /** Read from justflows.json so the module and the package file stay one manifest. */
+  manifest: packageManifest,
 
   async activate(ctx: PluginContext) {
     ctx.logger.info("Brayne WhatsApp Connect activating");
@@ -653,6 +363,28 @@ const brayneWhatsAppConnect: PluginModule = {
      * Removed automatically on deactivate, like every registration.
      */
     ctx.hooks.filter("webhook.eventTypes", (types) => [...types, ...WIDGET_EVENT_NAMES]);
+
+    /**
+     * Plugins → Settings is generated from `settingsSchema`. Schedule, holidays,
+     * departments, and page rules are structured values the plugin screen edits;
+     * the generic form would only show them as raw JSON. A dropped key is
+     * neither shown nor saved. The filter runs for every plugin, so leave the
+     * others alone.
+     */
+    ctx.hooks.filter("plugin.settings.schema", (schema, context) => {
+      if (context.pluginId !== PLUGIN_ID) return schema;
+      return coreSettingsSchema(schema);
+    });
+
+    /**
+     * The same value rules as `PUT admin-settings`. The host stores only the
+     * keys this filter returns, and it has no 400 path here, so an invalid
+     * save stores nothing.
+     */
+    ctx.hooks.filter("plugin.settings.write", (values, context) => {
+      if (context.pluginId !== PLUGIN_ID) return values;
+      return coreSettingsWrite(values);
+    });
 
     await ensureCounters(ctx);
 
