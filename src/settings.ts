@@ -7,13 +7,14 @@
  * (notably `buttonColor`, which is written into an inline style).
  */
 
+import { packageManifest } from "./package-manifest.js";
 import { resolveStrings, type ResolvedStrings, type WidgetStrings } from "./strings.js";
 
-/** Plugin id. Must match `justflows.json` and the folder the host discovers. */
-export const PLUGIN_ID = "brayne.whatsapp-connect";
+/** Plugin id, from `justflows.json`. */
+export const PLUGIN_ID = packageManifest.id;
 
-/** Neutral plugin API namespace. The config endpoint is served under this. */
-export const API_NAMESPACE = "brayne-whatsapp-connect";
+/** Neutral plugin API namespace, from `justflows.json`. The config endpoint is served under this. */
+export const API_NAMESPACE = packageManifest.apiNamespace ?? packageManifest.id;
 
 /** Analytics events the plugin accepts. Anything else is rejected. */
 export const ANALYTICS_EVENTS = ["open", "close", "preset", "send", "lead"] as const;

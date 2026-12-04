@@ -7,10 +7,8 @@ import { PLUGIN_ID_RE, PluginManifestSchema } from "@justflows/sdk";
 import plugin from "../../src/index.js";
 
 /**
- * `justflows.json` is what the host reads to discover, list and describe the
- * plugin; `src/index.ts` is what the loader validates on activation. If the two
- * drift, the admin shows one thing and the runtime behaves as another — so they
- * are compared field by field rather than trusted to stay in step by hand.
+ * The module manifest is `justflows.json`. These tests check that the loader
+ * sees that file, including the registry fields `justflows check` requires.
  */
 
 const packageRoot = path.dirname(fileURLToPath(new URL("../../package.json", import.meta.url)));

@@ -9,6 +9,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- The module reads its manifest from `justflows.json` instead of keeping a second copy in `src/index.ts`.
+- `@justflows/sdk` and `@justflows/admin-bridge` are installed from the npm registry. The admin frame imports the bridge package; `npm run build` copies it next to the admin app.
 - The generic Plugins → Settings form no longer edits schedule, holidays, departments, or page rules. Those stay on the plugin's own screen. A save from the generic form runs the same value checks as the plugin screen.
 - `registry` now includes `beta`, `category`, `tags`, and `screenshots`, which `justflows check` requires.
 - Removed the unused SDK tarballs and `pnpm-lock.yaml`. Installs use npm and `package-lock.json`. `npm run typecheck` no longer calls pnpm.
