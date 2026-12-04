@@ -9,11 +9,15 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
-- The module reads its manifest from `justflows.json` instead of keeping a second copy in `src/index.ts`.
-- `@justflows/sdk` and `@justflows/admin-bridge` are installed from the npm registry. The admin frame imports the bridge package; `npm run build` copies it next to the admin app.
-- The generic Plugins → Settings form no longer edits schedule, holidays, departments, or page rules. Those stay on the plugin's own screen. A save from the generic form runs the same value checks as the plugin screen.
-- `registry` now includes `beta`, `category`, `tags`, and `screenshots`, which `justflows check` requires.
-- Removed the unused SDK tarballs and `pnpm-lock.yaml`. Installs use npm and `package-lock.json`. `npm run typecheck` no longer calls pnpm.
+- **One manifest**: the module reads `justflows.json`. The plugin id, API namespace, settings, and registry listing are no longer copied into `src/index.ts`.
+- **SDK and admin bridge from npm**: `@justflows/sdk` and `@justflows/admin-bridge` install from the npm registry. `npm run build` copies the bridge next to the admin app. `npm run typecheck` no longer calls pnpm.
+- **Generic settings form**: Plugins → Settings no longer edits schedule, holidays, departments, or page rules. Those stay on the plugin screen. A save from the generic form runs the same value checks, and an invalid save is not stored.
+- **Registry listing**: `beta`, `category`, `tags`, and `screenshots` are set, which `justflows check` requires.
+
+### Removed
+
+- **`vendor/`**: `justflows-sdk-0.1.9.tgz` and `justflows-sdk-1.2.1.tgz`. The plugin no longer ships a copy of the SDK.
+- **`pnpm-lock.yaml`**: installs use npm and `package-lock.json`.
 
 ## [0.3.0] - 2026-12-04
 
