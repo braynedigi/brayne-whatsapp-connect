@@ -4,8 +4,8 @@
   "id": "brayne.whatsapp-connect",
   "apiNamespace": "brayne-whatsapp-connect",
   "name": "Brayne WhatsApp Connect",
-  "version": "0.3.0",
-  "publisher": "Brayne",
+  "version": "0.3.1",
+  "publisher": "Brayne Smart Solutions",
   "license": "GPL-2.0-or-later",
   "engines": {
     "justflows": ">=1.0.0 <2.0.0"
@@ -279,3 +279,4 @@
     "styles": ["widget.css"]
   }
 }
+
