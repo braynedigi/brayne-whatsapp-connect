@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "type": "plugin",
-  "id": "justflows.brayne-whatsapp-connect",
+  "id": "brayne.whatsapp-connect",
   "apiNamespace": "brayne-whatsapp-connect",
   "name": "Brayne WhatsApp Connect",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "publisher": "Brayne",
   "license": "GPL-2.0-or-later",
   "engines": {
-    "justflows": ">=0.4.0 <0.5.0"
+    "justflows": ">=1.0.0 <2.0.0"
   },
   "description": "Adds a floating WhatsApp contact button with a welcome message, preset replies, configurable position and colours, and business-hours open/closed state.",
   "author": "Brayne Smart solutions Corp",

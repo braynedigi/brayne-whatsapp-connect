@@ -26,7 +26,7 @@ Built against JustFlows `>=0.4.0 <0.5.0` with `@justflows/sdk` v0.1.9.
   per-department sends, day trends, page paths (opt-in) and hour-of-day
   heat — with a CSV export.
 - **Automation events** administrators can subscribe to:
-  `justflows.brayne-whatsapp-connect.{open,close,preset,send,lead}`.
+  `brayne.whatsapp-connect.{open,close,preset,send,lead}`.
 - **Its own admin screen** in the Justflows admin: a live overview of the
   counters and what visitors see, an Analytics tab with trend charts, and
   tabbed settings (General, Message, Appearance, Identity, Business hours,
@@ -164,9 +164,9 @@ From a JustFlows source checkout (the pnpm workspace includes `plugins/*`):
 
 ```powershell
 pnpm install
-pnpm --filter justflows.brayne-whatsapp-connect typecheck
-pnpm --filter justflows.brayne-whatsapp-connect test
-pnpm --filter justflows.brayne-whatsapp-connect build
+pnpm --filter brayne.whatsapp-connect typecheck
+pnpm --filter brayne.whatsapp-connect test
+pnpm --filter brayne.whatsapp-connect build
 ```
 
 A source checkout discovers the plugin under `plugins/` when the server
@@ -175,7 +175,7 @@ API:
 
 ```
 GET  /api/plugins
-POST /api/plugins/justflows.brayne-whatsapp-connect/activate
+POST /api/plugins/brayne.whatsapp-connect/activate
 ```
 
 After changing the plugin's server code, rebuild (`pnpm --filter … build`)
@@ -191,11 +191,11 @@ session; anonymous callers get `403`.
 $origin = "http://localhost:3000"
 
 # Assets are served from the manifest's assets.dir
-Invoke-WebRequest "$origin/ext/justflows.brayne-whatsapp-connect/widget.js"
-Invoke-WebRequest "$origin/ext/justflows.brayne-whatsapp-connect/widget.css"
+Invoke-WebRequest "$origin/ext/brayne.whatsapp-connect/widget.js"
+Invoke-WebRequest "$origin/ext/brayne.whatsapp-connect/widget.css"
 
 # The admin app's own files answer only inside an admin session
-Invoke-WebRequest "$origin/ext/justflows.brayne-whatsapp-connect/admin/index.html"
+Invoke-WebRequest "$origin/ext/brayne.whatsapp-connect/admin/index.html"
 
 # Config for an anonymous visitor
 Invoke-WebRequest "$origin/api/brayne-whatsapp-connect/config"
@@ -221,7 +221,7 @@ Nothing in this repository publishes or pushes anything for you.
 
 ## Tests
 
-`pnpm --filter justflows.brayne-whatsapp-connect test` runs seven suites:
+`pnpm --filter brayne.whatsapp-connect test` runs seven suites:
 
 - `settings.test.ts` — number, colour, clock, schedule, holiday, page-rule,
   department, catalog, lead and nudge normalisation, including

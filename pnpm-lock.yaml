@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@justflows/sdk':
-        specifier: file:./vendor/justflows-sdk-0.1.9.tgz
-        version: file:vendor/justflows-sdk-0.1.9.tgz
+        specifier: file:./vendor/justflows-sdk-1.2.1.tgz
+        version: file:vendor/justflows-sdk-1.2.1.tgz
     devDependencies:
       '@types/node':
         specifier: ^26.6.5
@@ -43,9 +43,9 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@justflows/sdk@file:vendor/justflows-sdk-0.1.9.tgz':
-    resolution: {integrity: sha512-MNWu1XAu8f5tkrglT/K/X8UWyfm0EPTxfV7qTS9KV3Splr6ytNaBEOPMB8C8HNkmswKeKZPCowo7I9ANaI935w==, tarball: file:vendor/justflows-sdk-0.1.9.tgz}
-    version: 0.1.9
+  '@justflows/sdk@file:vendor/justflows-sdk-1.2.1.tgz':
+    resolution: {integrity: sha512-Xtp1IejMlf0q2EZNPSEi3syzYjP6ycfV6izDFFx2j5caV1S36EyLWuo3l/HKWQqawwpsPJjt11Dk3VFeCruqVg==, tarball: file:vendor/justflows-sdk-1.2.1.tgz}
+    version: 1.2.1
 
   '@napi-rs/wasm-runtime@1.2.6':
     resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
@@ -597,7 +597,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@justflows/sdk@file:vendor/justflows-sdk-0.1.9.tgz':
+  '@justflows/sdk@file:vendor/justflows-sdk-1.2.1.tgz':
     dependencies:
       zod: 4.6.7
 

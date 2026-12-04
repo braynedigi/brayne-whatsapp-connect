@@ -643,7 +643,7 @@
       h("header", { class: "jwa-head" }, [
         h("div", {}, [
           h("h1", { text: t("app.name") }),
-          h("p", { class: "jwa-id", text: "justflows.brayne-whatsapp-connect" }),
+          h("p", { class: "jwa-id", text: "brayne.whatsapp-connect" }),
         ]),
         h("div", { class: "jwa-head-actions" }, [
           h("span", { class: "jwa-pill" + (settings.enabled ? "" : " jwa-pill--muted") }, [

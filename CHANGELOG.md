@@ -5,12 +5,26 @@ All notable changes to **Brayne WhatsApp Connect** are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-04
+
+Publisher-namespace plugin id and SDK 1.2.1.
+
+### Changed
+
+- **Plugin id renamed**: `justflows.brayne-whatsapp-connect` → `brayne.whatsapp-connect`. The `justflows.` namespace is reserved for official Justflows plugins; publisher namespaces provably identify the plugin's owner.
+- **SDK updated**: `@justflows/sdk` 0.1.9 → 1.2.1. The plugin-id validation now accepts any `<namespace>.<name>` id (previously `justflows.*` only).
+- **Engines**: `>=0.4.0 <0.5.0` → `>=1.0.0 <2.0.0`. Requires Justflows 1.0.0 or newer.
+
+### Note for existing installs
+
+Settings and data are stored under the old plugin id and won't carry over. Deactivate and remove `justflows.brayne-whatsapp-connect` from your site, then install `brayne.whatsapp-connect` as a new plugin.
+
 ## [0.2.0] - 2026-11-23
 
 ### Added
 
 - **Plugin-owned admin app** (`manifest.adminApp`), mounted by the host at
-  `/admin/plugins/justflows.brayne-whatsapp-connect`: a live overview
+  `/admin/plugins/brayne.whatsapp-connect`: a live overview
   (interaction counters, a mirror of what visitors see, attention banners for
   "no number yet" and "widget turned off") and settings screens — General,
   Message, Appearance, Identity, Business hours, Routing, Leads, Analytics,
@@ -69,7 +83,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   hour-of-day heat map, and a CSV export route
   (`GET /api/brayne-whatsapp-connect/csv`, administrator-only).
 - **Automation events**: the plugin registers
-  `justflows.brayne-whatsapp-connect.{open,close,preset,send,lead}` as
+  `brayne.whatsapp-connect.{open,close,preset,send,lead}` as
   subscribable webhook event types and emits them with a JSON-safe,
   personal-data-free payload.
 - **Nudge bubble** (opt-in): a teaser above the button after a bounded delay

@@ -1,6 +1,6 @@
 {
-  "name": "justflows.brayne-whatsapp-connect",
-  "version": "0.2.0",
+  "name": "brayne.whatsapp-connect",
+  "version": "0.3.0",
   "private": true,
   "license": "GPL-2.0-or-later",
   "author": "Brayne Smart solutions Corp <support@braynesmartsolutions.com>",
@@ -22,7 +22,7 @@
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
-    "@justflows/sdk": "file:./vendor/justflows-sdk-0.1.9.tgz"
+    "@justflows/sdk": "file:./vendor/justflows-sdk-1.2.1.tgz"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",

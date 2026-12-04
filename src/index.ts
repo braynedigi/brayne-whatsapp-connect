@@ -329,13 +329,13 @@ const brayneWhatsAppConnect: PluginModule = {
     id: PLUGIN_ID,
     apiNamespace: API_NAMESPACE,
     name: "Brayne WhatsApp Connect",
-    version: "0.2.0",
+    version: "0.3.0",
     description:
       "Adds a floating WhatsApp contact button with a welcome message, preset replies, configurable position and colours, and business-hours open/closed state.",
     author: "Brayne Smart solutions Corp",
     homepage: "https://braynesmartsolutions.com",
     license: "GPL-2.0-or-later",
-    engines: { justflows: ">=0.4.0 <0.5.0" },
+    engines: { justflows: ">=1.0.0 <2.0.0" },
     permissions: ["admin:extend"],
     main: "index.js",
     registry: {

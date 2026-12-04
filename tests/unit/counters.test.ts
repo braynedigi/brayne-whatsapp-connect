@@ -107,7 +107,7 @@ function createData(options: { simulateConcurrentWrite?: boolean } = {}) {
 }
 
 function contextWith(data: PluginDataApi): PluginContext {
-  return { pluginId: "justflows.brayne-whatsapp-connect", data } as unknown as PluginContext;
+  return { pluginId: "brayne.whatsapp-connect", data } as unknown as PluginContext;
 }
 
 describe("isAnalyticsEvent", () => {

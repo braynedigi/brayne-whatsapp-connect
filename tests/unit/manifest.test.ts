@@ -92,7 +92,7 @@ describe("manifest", () => {
   });
 
   it("pins a supported Justflows range", () => {
-    expect(fileManifest["engines"]).toEqual({ justflows: ">=0.4.0 <0.5.0" });
+    expect(fileManifest["engines"]).toEqual({ justflows: ">=1.0.0 <2.0.0" });
   });
 
   it("uses a GPL-compatible license", () => {
