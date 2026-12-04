@@ -5,6 +5,14 @@ All notable changes to **Brayne WhatsApp Connect** are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The generic Plugins → Settings form no longer edits schedule, holidays, departments, or page rules. Those stay on the plugin's own screen. A save from the generic form runs the same value checks as the plugin screen.
+- `registry` now includes `beta`, `category`, `tags`, and `screenshots`, which `justflows check` requires.
+- Removed the unused SDK tarballs and `pnpm-lock.yaml`. Installs use npm and `package-lock.json`. `npm run typecheck` no longer calls pnpm.
+
 ## [0.3.0] - 2026-12-04
 
 Publisher-namespace plugin id and SDK 1.2.1.

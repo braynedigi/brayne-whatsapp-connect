@@ -13,6 +13,8 @@ import {
 import { resolveStrings } from "./strings.js";
 import {
   buildAdminSettings,
+  coreSettingsSchema,
+  coreSettingsWrite,
   validateAdminSettingsUpdate,
   type AdminDataPayload,
 } from "./admin-api.js";
@@ -343,6 +345,10 @@ const brayneWhatsAppConnect: PluginModule = {
       listed: false,
       free: true,
       comingSoon: true,
+      beta: false,
+      category: "Communication",
+      tags: ["whatsapp", "chat", "contact"],
+      screenshots: ["preview.png"],
     },
     adminSection: {
       label: "WhatsApp Connect",
@@ -653,6 +659,28 @@ const brayneWhatsAppConnect: PluginModule = {
      * Removed automatically on deactivate, like every registration.
      */
     ctx.hooks.filter("webhook.eventTypes", (types) => [...types, ...WIDGET_EVENT_NAMES]);
+
+    /**
+     * Plugins → Settings is generated from `settingsSchema`. Schedule, holidays,
+     * departments, and page rules are structured values the plugin screen edits;
+     * the generic form would only show them as raw JSON. A dropped key is
+     * neither shown nor saved. The filter runs for every plugin, so leave the
+     * others alone.
+     */
+    ctx.hooks.filter("plugin.settings.schema", (schema, context) => {
+      if (context.pluginId !== PLUGIN_ID) return schema;
+      return coreSettingsSchema(schema);
+    });
+
+    /**
+     * The same value rules as `PUT admin-settings`. The host stores only the
+     * keys this filter returns, and it has no 400 path here, so an invalid
+     * save stores nothing.
+     */
+    ctx.hooks.filter("plugin.settings.write", (values, context) => {
+      if (context.pluginId !== PLUGIN_ID) return values;
+      return coreSettingsWrite(values);
+    });
 
     await ensureCounters(ctx);
 

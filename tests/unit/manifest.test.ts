@@ -100,6 +100,19 @@ describe("manifest", () => {
     expect(plugin.manifest.license).toBe("GPL-2.0-or-later");
   });
 
+  it("names every registry field the checker requires", () => {
+    expect(fileManifest["registry"]).toEqual({
+      commercialMarketplace: false,
+      listed: false,
+      free: true,
+      comingSoon: true,
+      beta: false,
+      category: "Communication",
+      tags: ["whatsapp", "chat", "contact"],
+      screenshots: ["preview.png"],
+    });
+  });
+
   it("keeps justflows.json and the module manifest identical", () => {
     const drifted: string[] = [];
     for (const field of SHARED_FIELDS) {

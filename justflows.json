@@ -17,7 +17,11 @@
     "commercialMarketplace": false,
     "listed": false,
     "free": true,
-    "comingSoon": true
+    "comingSoon": true,
+    "beta": false,
+    "category": "Communication",
+    "tags": ["whatsapp", "chat", "contact"],
+    "screenshots": ["preview.png"]
   },
   "permissions": ["admin:extend"],
   "main": "index.js",
