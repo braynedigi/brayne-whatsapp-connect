@@ -101,9 +101,9 @@ describe("manifest", () => {
   it("names every registry field the checker requires", () => {
     expect(fileManifest["registry"]).toEqual({
       commercialMarketplace: false,
-      listed: false,
+      listed: true,
       free: true,
-      comingSoon: true,
+      comingSoon: false,
       beta: false,
       category: "Communication",
       tags: ["whatsapp", "chat", "contact"],

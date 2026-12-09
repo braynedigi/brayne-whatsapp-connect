@@ -4,7 +4,7 @@
   "id": "brayne.whatsapp-connect",
   "apiNamespace": "brayne-whatsapp-connect",
   "name": "Brayne WhatsApp Connect",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "publisher": "Brayne Smart Solutions",
   "license": "GPL-2.0-or-later",
   "engines": {
@@ -15,9 +15,9 @@
   "homepage": "https://braynesmartsolutions.com",
   "registry": {
     "commercialMarketplace": false,
-    "listed": false,
+    "listed": true,
     "free": true,
-    "comingSoon": true,
+    "comingSoon": false,
     "beta": false,
     "category": "Communication",
     "tags": ["whatsapp", "chat", "contact"],

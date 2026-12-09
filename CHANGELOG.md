@@ -5,7 +5,13 @@ All notable changes to **Brayne WhatsApp Connect** are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.3.7] - 2026-12-09
+
+### Fixed
+
+- The marketplace listing is public: `listed` is true and `comingSoon` is false, so Justflows offers the plugin for install instead of showing "coming soon".
+
+## [0.3.6] - 2026-12-04
 
 ### Changed
 
